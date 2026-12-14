@@ -33,13 +33,12 @@ it('uses translated labels and the group given to the plugin', function () {
 });
 
 it('opens with the config values while nothing is saved', function () {
-    Livewire::test(ManageSecurityHeaders::class)
-        ->assertFormSet([
-            'csp_enabled' => true,
-            'csp_report_only' => false,
-            'hsts_max_age' => 31536000,
-            'headers' => array_map(fn ($value) => (string) $value, config('security-headers.headers')),
-        ]);
+    Livewire::test(ManageSecurityHeaders::class)->assertSchemaStateSet([
+        'csp_enabled' => true,
+        'csp_report_only' => false,
+        'hsts_max_age' => 31536000,
+        'headers' => array_map(fn ($value) => (string) $value, config('security-headers.headers')),
+    ], 'form');
 });
 
 it('saves headers that the middleware then sends', function () {
